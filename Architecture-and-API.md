@@ -26,6 +26,8 @@ The router checks transaction category and optional account tier. A tier can bel
 
 ## Data and retrieval
 
-PostgreSQL stores rule versions, journey versions, category deployment assignments, transaction events, journey executions, and outbox messages. JSONB represents rule parameters, stage definitions, and recorded stage evidence. Flyway protects published versions from updates and deletes.
+PostgreSQL stores rule versions, journey versions, category deployment assignments, transaction events, journey executions, and outbox messages. JSONB represents rule parameters, stage definitions, and recorded stage evidence. Flyway owns the schema and protects published versions from updates and deletes. The shared baseline contains only schema. Docker Compose uses the `local` profile, which loads sample rules, journeys, tiers, accounts, and regression cases through a separate migration. The `dev`, `stage`, and `prod` profiles use the schema baseline with empty catalogues. Existing local V1–V8 migrations preserve their original checksums.
+
+Spring Data JPA and Hibernate manage persisted events, executions, journey and rule versions, deployments, sample profiles, and outbox messages. PostgreSQL-specific operations such as upserts, queue claims, table locks and reporting aggregates use native JPA queries so their database semantics are explicit. Hibernate validates the Flyway schema at startup. Java 25 builds enforce JSpecify null contracts through NullAway.
 
 The API returns transaction details with both executions, individual decisions, a paginated list of authoritative flags, aggregate comparison counts, and a downloadable catalog. The [README API table](https://github.com/ppj789/Fraud-Rule-Train#api-and-broker) is the endpoint reference.

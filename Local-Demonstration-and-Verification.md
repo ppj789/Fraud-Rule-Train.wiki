@@ -14,12 +14,14 @@ Open the selected transaction in Investigate to inspect the two journey versions
 
 **Overview** groups executions by journey and by active or shadow role. Select the last hour, 24 hours, seven days, or 30 days. The time window uses when the service received the transaction. The dashboard shows flagged, clear, failed, and pending counts, a breakdown by journey, and activity by interval. Pending executions waiting five minutes or more are highlighted as delayed. The flag rate divides flagged executions by completed executions. Use **View recent failures** to open the failed executions filter in Investigate.
 
+The local Compose stack enables the simulator and fixtures. A fresh production-profile Docker stack starts with an empty catalogue and the simulator disabled. The tests also verify the dev and stage schemas and confirm an existing local V8 database upgrades without overriding its configuration.
+
 ## Local checks
 
 - The Dockerfile built successfully. Compose started the API, PostgreSQL, and RabbitMQ and reported readiness.
 - The API accepted a synthetic R2,500 withdrawal at 23:15 UTC. Active v1 completed clear, Shadow v2 completed flagged, and the comparison counted the disagreement.
 - A headless Edge walkthrough checked all 12 rules, archive and restore, journey and version switching, rule filtering, normalized gateway JSON, incident capture, and promotion after regressions passed. It verified that a regression run created no live transaction and checked mobile layout.
-- Maven verification passed four unit tests and eleven PostgreSQL/RabbitMQ integration tests. The integration checks cover intake, authoritative outcome publishing, retries, conflicts, shadow failure isolation, time-windowed metrics, and rejecting promotion with stale or missing comparison evidence.
+- Maven verification passed four unit tests and fourteen PostgreSQL/RabbitMQ integration tests. The integration checks cover intake, authoritative outcome publishing, retries, conflicts, shadow failure isolation, time-windowed metrics, and rejecting promotion with stale or missing comparison evidence.
 
 The browser verified the default and Platinum outcomes for the same R12,500 withdrawal. It also added a tier with a description, created and edited a journey audience, and ran the same tier through the same journey for personal and business accounts.
 
